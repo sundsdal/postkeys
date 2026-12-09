@@ -457,6 +457,12 @@ func (s *Server) handleConnection(ctx context.Context, conn net.Conn) {
 			}
 			return
 		}
+		// QUIT closes the connection only after its OK response has been flushed.
+		if cmd.Type == resp.Array && len(cmd.Array) > 0 &&
+			strings.EqualFold(cmd.Array[0].Bulk, "QUIT") &&
+			response.Type == resp.SimpleString && response.Str == "OK" {
+			return
+		}
 	}
 }
 

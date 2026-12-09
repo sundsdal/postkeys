@@ -30,7 +30,7 @@ func commandKeys(cmdName string, args []resp.Value) []string {
 	}
 
 	switch cmdName {
-	case "PING", "ECHO", "KEYS", "SCAN", "RANDOMKEY", "INFO", "DBSIZE", "SCRIPT",
+	case "PING", "ECHO", "TIME", "KEYS", "SCAN", "RANDOMKEY", "INFO", "DBSIZE", "SCRIPT",
 		"WATCH", "UNWATCH", "OBJECT":
 		return nil
 
