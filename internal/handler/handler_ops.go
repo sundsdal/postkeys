@@ -4006,6 +4006,13 @@ func (h *Handler) dbsizeOp(ctx context.Context, ops storage.Operations, args []r
 // This is the unified command execution that works for both regular and transaction contexts.
 func (h *Handler) ExecuteWithOps(ctx context.Context, ops storage.Operations, cmdName string, args []resp.Value) resp.Value {
 	switch cmdName {
+	case "TIME":
+		if len(args) != 0 {
+			return resp.ErrWrongArgs("time")
+		}
+		now := time.Now()
+		return resp.Arr(resp.Bulk(strconv.FormatInt(now.Unix(), 10)), resp.Bulk(strconv.FormatInt(int64(now.Nanosecond()/1000), 10)))
+
 	// String commands
 	case "GET":
 		return h.getOp(ctx, ops, args)
